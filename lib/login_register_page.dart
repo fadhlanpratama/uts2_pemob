@@ -32,7 +32,6 @@ class _LoginRegisterPageState extends State<LoginRegisterPage> {
       return;
     }
 
-    // LOGIN
     if (isLogin) {
       final result =
       await AuthService.login(emailCtrl.text, passCtrl.text);
@@ -50,10 +49,7 @@ class _LoginRegisterPageState extends State<LoginRegisterPage> {
       } else {
         _snack('Login gagal');
       }
-    }
-
-    // REGISTER
-    else {
+    } else {
       final success = await AuthService.register(
         namaCtrl.text,
         emailCtrl.text,
@@ -92,14 +88,35 @@ class _LoginRegisterPageState extends State<LoginRegisterPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.sports_soccer,
-                      size: 80, color: Colors.green),
-                  const SizedBox(height: 12),
+                  // 🔥 JUDUL APP
+                  const Text(
+                    'MINISOCER',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 3,
+                      color: Colors.green,
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Icon(
+                    Icons.sports_soccer,
+                    size: 80,
+                    color: Colors.green,
+                  ),
+
+                  const SizedBox(height: 16),
+
                   Text(
                     isLogin ? 'Login' : 'Register',
                     style: const TextStyle(
-                        fontSize: 24, fontWeight: FontWeight.bold),
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
+
                   const SizedBox(height: 20),
 
                   if (!isLogin)

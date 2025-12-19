@@ -11,10 +11,21 @@ class BookingCard extends StatelessWidget {
     required this.onRefresh,
   });
 
+  // 🔧 FIX FORMAT TANGGAL (hilangkan T00:00:00.000Z)
+  String formatTanggal(String tanggal) {
+    if (tanggal.contains('T')) {
+      return tanggal.split('T')[0]; // YYYY-MM-DD
+    }
+    return tanggal;
+  }
+
   @override
   Widget build(BuildContext context) {
     final String nama = booking['nama'] ?? 'User';
-    final String tanggal = booking['tanggal'] ?? '-';
+
+    final String tanggalRaw = booking['tanggal'] ?? '-';
+    final String tanggal = formatTanggal(tanggalRaw);
+
     final String jam = booking['jam_mulai'] ?? '-';
     final int durasi = booking['durasi'] ?? 0;
     final String status = booking['status'] ?? 'pending';
@@ -28,15 +39,19 @@ class BookingCard extends StatelessWidget {
           children: [
             Text(
               nama,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            const SizedBox(height: 4),
-            Text('Tanggal: $tanggal'),
-            Text('Jam: $jam'),
-            Text('Durasi: $durasi jam'),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
 
-            // STATUS
+            Text('Tanggal : $tanggal'),
+            Text('Jam     : $jam'),
+            Text('Durasi  : $durasi jam'),
+
+            const SizedBox(height: 10),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -55,37 +70,41 @@ class BookingCard extends StatelessWidget {
                       IconButton(
                         icon: const Icon(Icons.check, color: Colors.green),
                         onPressed: () async {
-                          final success = await BookingService.updateStatus(
+                          final success =
+                          await BookingService.updateStatus(
                             bookingId: booking['id'],
                             status: 'approved',
                           );
 
                           if (success) {
-                            onRefresh(); // ⬅️ PENTING
+                            onRefresh();
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Booking approved')),
+                              const SnackBar(
+                                content: Text('Booking approved'),
+                              ),
                             );
                           }
                         },
                       ),
-
                       IconButton(
                         icon: const Icon(Icons.close, color: Colors.red),
                         onPressed: () async {
-                          final success = await BookingService.updateStatus(
+                          final success =
+                          await BookingService.updateStatus(
                             bookingId: booking['id'],
                             status: 'rejected',
                           );
 
                           if (success) {
-                            onRefresh(); // ⬅️ PENTING
+                            onRefresh();
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Booking rejected')),
+                              const SnackBar(
+                                content: Text('Booking rejected'),
+                              ),
                             );
                           }
                         },
                       ),
-
                     ],
                   ),
               ],
